@@ -1,0 +1,15 @@
+# OPTIONAL: paste this job under "jobs:" in .github/workflows/ci.yml
+# Needs a repo secret called SNYK_TOKEN (Settings > Secrets and variables > Actions).
+  snyk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - uses: snyk/actions/node@master   # in real projects, pin to a version or commit SHA
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        with:
+          args: --severity-threshold=high

@@ -1,0 +1,17 @@
+{
+  "name": "devsecops-lab",
+  "version": "1.0.0",
+  "description": "Tiny feedback-board web app used for the DevSecOps Session 02 lab",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "audit:high": "npm audit --audit-level=high"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.17.1",
+    "lodash": "^4.17.15",
+    "minimist": "^1.2.5"
+  }
+}

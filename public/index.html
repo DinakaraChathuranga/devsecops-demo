@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>DevSecOps Lab: Feedback Board</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 560px; margin: 40px auto; padding: 0 16px; }
+    h1 { color: #1a7f37; }
+    input { width: 70%; padding: 8px; }
+    button { padding: 8px 14px; background: #1a7f37; color: #fff; border: 0; cursor: pointer; }
+    li { margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <h1>Feedback Board</h1>
+  <p>Type a message and press Send.</p>
+  <input id="text" placeholder="Your feedback">
+  <button onclick="send()">Send</button>
+  <ul id="list"></ul>
+  <script>
+    async function load() {
+      const res = await fetch("/api/feedback");
+      const items = await res.json();
+      const list = document.getElementById("list");
+      list.innerHTML = "";
+      items.forEach(function (i) {
+        const li = document.createElement("li");
+        li.textContent = i.text;
+        list.appendChild(li);
+      });
+    }
+    async function send() {
+      const box = document.getElementById("text");
+      await fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: box.value })
+      });
+      box.value = "";
+      load();
+    }
+    load();
+  </script>
+</body>
+</html>

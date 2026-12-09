@@ -1,0 +1,15 @@
+# OPTIONAL: paste this job under "jobs:" in .github/workflows/ci.yml
+# Needs repo secrets SONAR_TOKEN and SONAR_HOST_URL (SonarQube Cloud or a server GitHub can reach).
+# GitHub-hosted runners cannot reach SonarQube running on your laptop's localhost.
+  sonarqube:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: SonarSource/sonarqube-scan-action@v7
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+        with:
+          args: -Dsonar.qualitygate.wait=true
